@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rayon de Vie - Association de Solidarité</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.png" alt="Rayon de Vie" class="logo-img">
+                <span>Rayon de Vie</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#accueil" class="nav-link">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#histoire" class="nav-link">Notre Histoire</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#objectifs" class="nav-link">Objectifs</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#equipe" class="nav-link">Équipe</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#actions" class="nav-link">Nos Actions</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section Accueil -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Rayon de Vie</h1>
+            <p class="hero-subtitle">Une étincelle d'espoir portée par la jeunesse</p>
+            <p class="hero-description">Association de solidarité pour un avenir plus digne au cœur du Cameroun</p>
+            <div class="hero-buttons">
+                <a href="#actions" class="btn btn-primary">Découvrir nos actions</a>
+                <a href="#contact" class="btn btn-secondary">Nous contacter</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-placeholder" onclick="openImageModal()" onmouseover="showZoomHint()" onmouseout="hideZoomHint()">
+                <i class="fas fa-hands-helping"></i>
+                <div class="zoom-hint" id="zoomHint">
+                    <i class="fas fa-search-plus"></i>
+                    <span>Cliquez pour agrandir</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Notre Histoire -->
+    <section id="histoire" class="section">
+        <div class="container">
+            <h2 class="section-title">Notre Histoire</h2>
+            <div class="histoire-content">
+                <div class="histoire-text">
+                    <p class="lead">Rayon de Vie est né d'un parcours personnel, d'une prise de conscience, et d'un espoir partagé.</p>
+                    
+                    <p>En 2022, une jeune Camerounaise originaire de l'Extrême-Nord, une région à la fois riche en traditions et confrontée à de nombreux défis, arrive en France pour poursuivre ses études.</p>
+                    
+                    <p>Ce changement d'environnement révèle un contraste fort : ici, l'accès à l'éducation, à l'eau potable, à une vie digne semble évident. Les enfants vont à l'école, les familles ont l'eau courante, les jeunes peuvent rêver d'un avenir…</p>
+                    
+                    <p>Mais le souvenir du quotidien à Kaélé et bien d'autres localités au Cameroun revient comme un rappel constant. Là-bas, des enfants n'ont ni cartable, ni stylo, encore moins des écoles. Dans certains villages, on marche encore plusieurs kilomètres pour puiser de l'eau insalubre.</p>
+                    
+                    <p class="highlight">Un sentiment d'injustice naît, accompagné d'une conviction : lorsqu'on a eu la chance d'avancer, on peut aussi choisir de tendre la main.</p>
+                    
+                    <p>C'est dans cet esprit qu'est née Rayon de Vie. Un projet simple à ses débuts, mais chargé d'un grand espoir : celui d'apporter une aide concrète, humaine, à ceux qui en ont le plus besoin.</p>
+                </div>
+                <div class="histoire-stats">
+                    <div class="stat">
+                        <div class="stat-number">2025</div>
+                        <div class="stat-label">Année de création</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">Cameroun</div>
+                        <div class="stat-label">Porté Nationale</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Bénévoles</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Objectifs -->
+    <section id="objectifs" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Notre Vision et Objectifs</h2>
+            <div class="vision-content">
+                <div class="vision-text">
+                    <h3>Vision</h3>
+                    <p>Apporter une lueur d'espoir et des solutions concrètes aux populations rurales, en particulier les enfants et les femmes, pour construire un avenir digne et durable.</p>
+                </div>
+                
+                <div class="objectifs-grid">
+                    <div class="objectif-card">
+                        <div class="objectif-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h5>Éducation</h5>
+                        <p>Améliorer les conditions d'apprentissage des plus démunis à travers la distribution de kits scolaires et le soutien éducatif.</p>
+                    </div>
+                    
+                    <div class="objectif-card">
+                        <div class="objectif-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h5>Santé</h5>
+                        <p>Promouvoir la prévention, l'accès aux soins de base et l'hygiène pour améliorer la santé des populations rurales.</p>
+                    </div>
+                    
+                    <div class="objectif-card">
+                        <div class="objectif-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h5>Accès à l'eau potable</h5>
+                        <p>Réduire les maladies hydriques et améliorer le quotidien par l'accès à une eau potable de qualité.</p>
+                    </div>
+                    
+                    <div class="objectif-card">
+                        <div class="objectif-icon">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <h5>Nutrition</h5>
+                        <p>Lutter contre la malnutrition par des actions locales et des programmes nutritionnels adaptés.</p>
+                    </div>
+                    
+                    <div class="objectif-card">
+                        <div class="objectif-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h5>Autonomisation</h5>
+                        <p>Encourager les initiatives locales, en particulier celles portées par les femmes et les jeunes.</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Section Équipe -->
+    <section id="equipe" class="section">
+        <div class="container">
+            <h2 class="section-title">Notre Équipe</h2>
+            <div class="equipe-grid">
+                <div class="membre-card">
+                    <div class="membre-avatar">
+                        <img src="images/IMG_0393.jpeg" alt="Stéphanie Labe" class="membre-photo">
+                    </div>
+                    <h3>Stéphanie Labe</h3>
+                    <p class="membre-role">Initiatrice du projet</p>
+                    <p class="membre-description">Passionnée par l'engagement social et l'innovation pour le Cameroun</p>
+                </div>
+                
+                <div class="membre-card">
+                    <div class="membre-avatar">
+                        <img src="images/haoua.jpeg" alt="Haoua Bouba" class="membre-photo">
+                    </div>
+                    <h3>Haoua Bouba</h3>
+                    <p class="membre-role">Responsable Éducation</p>
+                    <p class="membre-description">Passionnée par l'éducation et l'alphabétisation des enfants</p>
+                </div>
+                
+                <div class="membre-card">
+                    <div class="membre-avatar">
+                        <img src="images/olive.jpg" alt="Olive Ngum" class="membre-photo">
+                    </div>
+                    <h3>Olive Ngum</h3>
+                    <p class="membre-role">Responsable Relations Partenariat</p>
+                    <p class="membre-description">Passionnée par la solidarité et le développement de partenariats pour l'aide humanitaire</p>
+                </div>
+                
+                <div class="membre-card">
+                    <div class="membre-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Équipe Bénévoles</h3>
+                    <p class="membre-role">Volontaires Engagés</p>
+                    <p class="membre-description">Toutes les personnes qui participent comme bénévoles, réparties entre l'Europe et le Cameroun</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Actions -->
+    <section id="actions" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Nos Actions</h2>
+            
+            <div class="action-principale">
+                <div class="action-header">
+                    <h3>🎒 Action : Un cartable, une chance</h3>
+                    <p class="action-date">Janvier 2026</p>
+                </div>
+                <div class="action-content">
+                    <div class="action-description">
+                        <h4>Objectif</h4>
+                        <p>Distribuer des kits scolaires complets à des enfants d'une école primair à Kaélé</p>
+                        
+                        <h4>Contenu du kit</h4>
+                        <ul class="kit-list">
+                            <li><i class="fas fa-check"></i> Sac à dos, cahiers, stylos, crayons, règle, gomme</li>
+                            <li><i class="fas fa-check"></i> Savon, masque (hygiène)</li>
+                            <li><i class="fas fa-check"></i> Livre d'alphabétisation ou de contes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="action-stats">
+                        <div class="stat-box">
+                            <div class="stat-number">1</div>
+                            <div class="stat-label">École ciblée</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">2026</div>
+                            <div class="stat-label">Rentrée scolaire</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section axes d'intervention - à réactiver plus tard
+            <div class="axes-intervention">
+                <h3>Notre Axe d'Intervention</h3>
+                <div class="axes-grid">
+                    <div class="axe-card">
+                        <div class="axe-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4>Éducation</h4>
+                        <p>Distribution de kits scolaires, parrainages et soutien à la scolarisation des enfants</p>
+                    </div>
+                </div>
+            </div>
+            -->
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Contactez-nous</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Restons en contact</h3>
+                    <p>Rejoignez-nous dans notre mission de solidarité et d'espoir.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>rayondevie.association@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-instagram"></i>
+                            <a href="https://www.instagram.com/rayondevie.association/" target="_blank">@rayondevie.association</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-facebook"></i>
+                            <a href="https://www.facebook.com/share/14LrJtbhkQc/?mibextid=wwXIfr" target="_blank">Rayon de Vie Association</a>
+                        </div>
+                    </div>
+                    
+                    <div class="don-section">
+                        <h4>Comment nous aider ?</h4>
+                        <p>Vos dons nous permettent de financer nos actions éducatives :</p>
+                        <ul>
+                            <li>Kits scolaires complets pour les enfants</li>
+                            <li>Fournitures scolaires (cahiers, stylos, crayons)</li>
+                            <li>Livres d'alphabétisation et de contes</li>
+                            <li>Parrainages d'enfants démunis</li>
+                        </ul>
+                        <div class="don-buttons">
+                            <button class="btn btn-primary" onclick="openDonModal()">Faire un don</button>
+                            <button class="btn btn-secondary" onclick="openVolunteerModal()">Devenir bénévole</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Envoyez-nous un message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Votre email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="subject" name="subject" placeholder="Sujet" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder="Votre message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" alt="Rayon de Vie" class="logo-img">
+                        <span>Rayon de Vie</span>
+                    </div>
+                    <p>Une étincelle d'espoir portée par la jeunesse, pour un avenir plus digne au cœur du Cameroun.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#histoire">Notre Histoire</a></li>
+                        <li><a href="#objectifs">Objectifs</a></li>
+                        <li><a href="#actions">Nos Actions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>rayondevie.association@gmail.com</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/14LrJtbhkQc/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/rayondevie.association/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Rayon de Vie. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="donModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDonModal()">&times;</span>
+            <h3>Faire un don</h3>
+            <p>Votre générosité nous permet de continuer nos actions sur le terrain.</p>
+            <div class="don-options">
+                <div class="don-option">
+                    <h4>Ulule</h4>
+                    <p>Plateforme de crowdfunding</p>
+                    <button class="btn btn-primary">Donner via Ulule</button>
+                </div>
+                <div class="don-option">
+                    <h4>Orange Money</h4>
+                    <p>Service de paiement mobile Orange</p>
+                    <div class="mobile-money-info">
+                        <p><strong>Numéro :</strong> +237 695 957 479</p>
+                    </div>
+                </div>
+                <div class="don-option">
+                    <h4>Mobile Money</h4>
+                    <p>Service de paiement mobile MTN</p>
+                    <div class="mobile-money-info">
+                        <p><strong>Numéro :</strong> +237 674 133 565</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="volunteerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeVolunteerModal()">&times;</span>
+            <h3>Devenir bénévole</h3>
+            <p>Rejoignez notre équipe de bénévoles engagés !</p>
+            <form id="volunteerForm">
+                <div class="form-group">
+                    <input type="text" name="volunteerName" placeholder="Votre nom" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="volunteerEmail" placeholder="Votre email" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="volunteerMessage" placeholder="Parlez-nous de votre motivation" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Envoyer ma candidature</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal d'agrandissement d'image -->
+    <div id="imageModal" class="modal image-modal">
+        <div class="modal-content image-modal-content">
+            <span class="close" onclick="closeImageModal()">&times;</span>
+            <div class="image-container">
+                <img src="images/cartablechance.png" alt="Action Un cartable, une chance" class="enlarged-image">
+                <div class="image-caption">
+                    <h3>Action : Un cartable, une chance</h3>
+                    <p>Distribution de kits scolaires complets aux enfants de Kaélé</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
