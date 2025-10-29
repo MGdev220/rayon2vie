@@ -2,28 +2,34 @@
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
 
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
-});
-
-// Fermer le menu mobile quand on clique sur un lien
-document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
+if (hamburger && navMenu) {
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
     });
-});
+
+    // Fermer le menu mobile quand on clique sur un lien
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            if (hamburger && navMenu) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    });
+}
 
 // Navigation sticky avec effet de transparence
 window.addEventListener('scroll', () => {
     const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 100) {
-        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-        navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
-    } else {
-        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-        navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+    if (navbar) {
+        if (window.scrollY > 100) {
+            navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
+        } else {
+            navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+        }
     }
 });
 
@@ -43,33 +49,45 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 // Animation des éléments au scroll
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
+if (typeof IntersectionObserver !== 'undefined') {
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observer les cartes et sections
+    document.querySelectorAll('.objectif-card, .membre-card, .axe-card, .stat').forEach(card => {
+        if (card) {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
         }
     });
-}, observerOptions);
-
-// Observer les cartes et sections
-document.querySelectorAll('.objectif-card, .membre-card, .axe-card, .stat').forEach(card => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(30px)';
-    card.style.transition = 'all 0.6s ease';
-    observer.observe(card);
-});
+}
 
 // Fonction pour ouvrir le modal de don
 function openDonModal() {
-    const modal = document.getElementById('donModal');
-    modal.style.display = 'block';
-    document.body.style.overflow = 'hidden';
+    try {
+        const modal = document.getElementById('donModal');
+        if (modal) {
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        } else {
+            console.error('Modal de don non trouvé');
+        }
+    } catch (error) {
+        console.error('Erreur lors de l\'ouverture du modal de don:', error);
+    }
 }
 
 // Fonction pour fermer le modal de don
@@ -529,28 +547,66 @@ addAnimationStyles();
 
 // Gestion de la performance - lazy loading des images
 const lazyLoadImages = () => {
-    const images = document.querySelectorAll('img[data-src]');
-    const imageObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                img.src = img.dataset.src;
-                img.classList.remove('lazy');
-                imageObserver.unobserve(img);
+    try {
+        // Vérifier si IntersectionObserver est disponible
+        if (typeof IntersectionObserver === 'undefined') {
+            console.warn('IntersectionObserver non supporté, chargement différé des images désactivé');
+            return;
+        }
+        
+        const images = document.querySelectorAll('img[data-src]');
+        
+        // Si aucune image avec data-src, ne rien faire
+        if (images.length === 0) {
+            return;
+        }
+        
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    if (img.dataset.src) {
+                        img.src = img.dataset.src;
+                        img.classList.remove('lazy');
+                        imageObserver.unobserve(img);
+                    }
+                }
+            });
+        });
+        
+        images.forEach(img => {
+            if (img) {
+                imageObserver.observe(img);
             }
         });
-    });
-    
-    images.forEach(img => imageObserver.observe(img));
+    } catch (error) {
+        console.warn('Erreur lors de l\'initialisation du lazy loading:', error);
+    }
 };
 
-// Initialiser le lazy loading
-lazyLoadImages();
+// Initialiser le lazy loading après le chargement du DOM
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', lazyLoadImages);
+} else {
+    lazyLoadImages();
+}
 
 // Gestion des erreurs JavaScript
 window.addEventListener('error', (event) => {
-    console.error('Erreur JavaScript:', event.error);
-    showNotification('Une erreur est survenue. Veuillez recharger la page.', 'error');
+    // Ignorer les erreurs null ou sans message (souvent des problèmes mineurs)
+    if (!event.error && !event.message) {
+        return;
+    }
+    
+    // Afficher seulement les erreurs significatives dans la console
+    if (event.error) {
+        console.error('Erreur JavaScript:', event.error);
+    } else if (event.message) {
+        console.error('Erreur JavaScript:', event.message);
+    }
+    
+    // Ne pas afficher de notification pour les erreurs silencieuses ou mineures
+    // showNotification('Une erreur est survenue. Veuillez recharger la page.', 'error');
 });
 
 // Gestion de la connexion internet
@@ -654,5 +710,23 @@ const addShareButtons = () => {
 
 // Initialiser les boutons de partage
 // addShareButtons(); // Décommentez pour activer les boutons de partage
+
+// S'assurer que les boutons "Faire un don" fonctionnent
+document.addEventListener('DOMContentLoaded', function() {
+    // Bouton "Faire un don" sur la page d'accueil
+    const faireDonBtn = document.querySelector('.hero-buttons a[href="#"]');
+    if (faireDonBtn) {
+        faireDonBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            openDonModal();
+        });
+    }
+});
+
+// S'assurer que les fonctions sont disponibles globalement
+window.openDonModal = openDonModal;
+window.closeDonModal = closeDonModal;
+window.openImageModal = openImageModal;
+window.closeImageModal = closeImageModal;
 
 console.log('Site Rayon de Vie chargé avec succès !');

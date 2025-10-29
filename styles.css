@@ -1036,6 +1036,27 @@ a.btn {
     justify-content: center;
 }
 
+.image-modal .close {
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    right: 10px;
+    top: 10px;
+    z-index: 10;
+    font-size: 1.5rem;
+}
+
+.image-modal .close:hover {
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    transform: scale(1.1);
+}
+
 .image-container {
     position: relative;
     text-align: center;
@@ -1069,8 +1090,33 @@ a.btn {
 
 .image-caption p {
     color: #666;
-    margin: 0;
+    margin: 0 0 1.5rem 0;
     font-size: 1rem;
+}
+
+.image-caption-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.image-caption-buttons .btn {
+    width: 100%;
+    max-width: none;
+}
+
+.btn-close-modal {
+    background: #666;
+    color: white;
+    border: 2px solid #666;
+}
+
+.btn-close-modal:hover {
+    background: #555;
+    border-color: #555;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 /* Animations */
@@ -1251,6 +1297,18 @@ a.btn {
 
     .image-caption p {
         font-size: 0.9rem;
+    }
+    
+    .image-caption-buttons {
+        gap: 0.5rem;
+    }
+    
+    .image-modal .close {
+        width: 35px;
+        height: 35px;
+        font-size: 1.3rem;
+        right: 5px;
+        top: 5px;
     }
 
     .section {

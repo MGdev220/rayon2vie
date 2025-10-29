@@ -71,7 +71,7 @@
             <p class="hero-description">Association de solidarité pour un avenir plus digne au cœur du Cameroun</p>
             <div class="hero-buttons">
                 <a href="#actions" class="btn btn-primary">Découvrir nos actions</a>
-                <a href="#contact" class="btn btn-secondary">Nous contacter</a>
+                <a href="#" class="btn btn-secondary" onclick="event.preventDefault(); openDonModal(); return false;">Faire un don</a>
             </div>
         </div>
         <div class="hero-image">
@@ -433,6 +433,10 @@
                 <div class="image-caption">
                     <h3>Action : Un cartable, une chance</h3>
                     <p>Distribution de kits scolaires complets aux enfants de Kaélé</p>
+                    <div class="image-caption-buttons">
+                        <button class="btn btn-primary" onclick="closeImageModal(); openDonModal();">Faire un don</button>
+                        <button class="btn btn-close-modal" onclick="closeImageModal()">Fermer</button>
+                    </div>
                 </div>
             </div>
         </div>
