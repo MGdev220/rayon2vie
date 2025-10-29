@@ -25,6 +25,13 @@ img {
     -webkit-touch-callout: none;
 }
 
+/* Fix pour iOS et appareils mobiles - Images de fond */
+@supports (-webkit-touch-callout: none) {
+    .hero {
+        background-attachment: scroll;
+    }
+}
+
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -123,9 +130,27 @@ img {
     background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/mila.jpeg');
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
     background-attachment: fixed;
     color: white;
     padding-top: 70px;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4));
+    z-index: 0;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
 }
 
 .hero-content {
@@ -170,9 +195,13 @@ img {
 .hero-placeholder {
     width: 300px;
     height: 300px;
+    max-width: 90vw;
+    max-height: 90vw;
+    aspect-ratio: 1;
     background: url('images/cartablechance.png');
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -242,6 +271,14 @@ img {
     background: #FDB813;
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(245, 138, 43, 0.4);
+}
+
+.btn-primary:visited {
+    color: white;
+}
+
+a.btn {
+    color: inherit;
 }
 
 .btn-secondary {
@@ -1099,7 +1136,7 @@ img {
         text-align: center;
         transition: 0.3s;
         box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
-        padding: 2rem 0;
+        padding: 1rem 0;
         max-height: calc(100vh - 70px);
         overflow-y: auto;
         z-index: 999;
@@ -1110,13 +1147,33 @@ img {
     }
 
     .nav-menu li {
-        margin: 1rem 0;
+        margin: 0.4rem 0;
+    }
+    
+    .nav-link {
+        padding: 0.5rem 1rem;
+        display: block;
     }
 
     .hero {
         flex-direction: column;
         text-align: center;
         padding: 100px 20px 50px;
+        background-attachment: scroll !important;
+        background-size: cover;
+        background-position: center center;
+        min-height: auto;
+        height: auto;
+    }
+    
+    .hero-content {
+        max-width: 100%;
+        padding: 0 15px;
+    }
+    
+    .hero-image {
+        width: 100%;
+        margin-top: 2rem;
     }
 
     .hero-title {
@@ -1158,8 +1215,10 @@ img {
     }
 
     .hero-placeholder {
-        width: 200px;
-        height: 200px;
+        width: 220px;
+        height: 220px;
+        max-width: 70vw;
+        max-height: 70vw;
     }
 
     .hero-placeholder i {
@@ -1342,6 +1401,15 @@ img {
     .hero {
         padding: 80px 15px 40px;
         min-height: auto;
+        background-attachment: scroll !important;
+        background-size: cover;
+        background-position: center center;
+        height: auto;
+    }
+    
+    .hero-image {
+        width: 100%;
+        padding: 0 10px;
     }
     
     .hero-title {
@@ -1360,8 +1428,10 @@ img {
     }
     
     .hero-placeholder {
-        width: 150px;
-        height: 150px;
+        width: 180px;
+        height: 180px;
+        max-width: 60vw;
+        max-height: 60vw;
     }
     
     .btn {

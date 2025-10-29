@@ -384,27 +384,23 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// Gestion des boutons de don
+// Gestion des boutons de don (sauf les liens)
 document.querySelectorAll('.don-option .btn').forEach(btn => {
-    btn.addEventListener('click', function() {
+    // Ignorer les éléments qui sont des liens (comme Ulule)
+    if (btn.tagName === 'A') {
+        return; // Laisser le lien fonctionner naturellement
+    }
+    
+    btn.addEventListener('click', function(e) {
         const option = this.closest('.don-option').querySelector('h4').textContent;
         
-        if (option === 'Ulule') {
-            showNotification('Redirection vers Ulule...', 'info');
-            // Ici vous pouvez ajouter le lien vers votre campagne Ulule
-            // window.open('https://fr.ulule.com/votre-campagne/', '_blank');
-        } else {
+        if (option !== 'Ulule') {
             showNotification(`Redirection vers ${option}...`, 'info');
-        }
-        
-        // Simulation de redirection (remplacer par vraies URLs)
-        setTimeout(() => {
-            if (option === 'Ulule') {
-                showNotification('Lien Ulule à configurer', 'info');
-            } else {
+            // Simulation pour les autres options
+            setTimeout(() => {
                 showNotification('Fonctionnalité de don en cours de développement', 'info');
-            }
-        }, 1000);
+            }, 1000);
+        }
     });
 });
 
