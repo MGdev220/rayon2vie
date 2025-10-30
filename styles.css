@@ -404,6 +404,19 @@ a.btn {
     margin: 0 auto;
 }
 
+.objectifs-intro {
+    max-width: 800px;
+    margin: 2rem auto;
+    text-align: center;
+}
+
+.objectifs-intro p {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.8;
+    font-style: italic;
+}
+
 .objectifs-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -502,6 +515,19 @@ a.btn {
 
 
 /* Équipe Section */
+.equipe-intro {
+    max-width: 800px;
+    margin: 2rem auto 3rem;
+    text-align: center;
+}
+
+.equipe-intro p {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.8;
+    font-style: italic;
+}
+
 .equipe-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -564,6 +590,18 @@ a.btn {
 }
 
 /* Actions Section */
+.actions-intro {
+    max-width: 900px;
+    margin: 2rem auto 3rem;
+    text-align: center;
+}
+
+.actions-intro p {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.8;
+}
+
 .action-principale {
     background: white;
     padding: 3rem;
@@ -969,10 +1007,16 @@ a.btn {
 }
 
 .don-options {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 1rem;
     margin-top: 1.5rem;
+}
+
+.don-options-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
 }
 
 .don-option {
@@ -981,6 +1025,9 @@ a.btn {
     border-radius: 10px;
     text-align: center;
     transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 180px;
 }
 
 .don-option:hover {
@@ -997,20 +1044,41 @@ a.btn {
     color: #666;
     font-size: 0.9rem;
     margin-bottom: 1rem;
+    flex-grow: 1;
+}
+
+.don-option .btn {
+    margin-top: auto;
+    width: 100%;
+    min-height: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    box-sizing: border-box;
+    font-size: 1rem;
 }
 
 .mobile-money-info {
     background: #f8f9fa;
     padding: 1rem;
     border-radius: 8px;
-    margin-top: 1rem;
+    margin-top: auto;
     text-align: left;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .mobile-money-info p {
-    margin: 0.5rem 0;
-    font-size: 0.85rem;
+    margin: 0;
+    font-size: 0.9rem;
     color: #333;
+    text-align: center;
+    width: 100%;
 }
 
 .mobile-money-info strong {
@@ -1324,6 +1392,15 @@ a.btn {
         font-size: 1rem;
     }
     
+    .objectifs-intro {
+        margin: 1.5rem auto;
+        padding: 0 1rem;
+    }
+    
+    .objectifs-intro p {
+        font-size: 0.95rem;
+    }
+    
     .objectif-card {
         padding: 1.5rem;
     }
@@ -1361,6 +1438,15 @@ a.btn {
         gap: 1.5rem;
     }
 
+    .equipe-intro {
+        margin: 1.5rem auto 2rem;
+        padding: 0 1rem;
+    }
+    
+    .equipe-intro p {
+        font-size: 1rem;
+    }
+
     .equipe-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 1rem;
@@ -1390,6 +1476,15 @@ a.btn {
     
     .action-principale {
         padding: 2rem 1.5rem;
+    }
+    
+    .actions-intro {
+        margin: 1.5rem auto 2rem;
+        padding: 0 1rem;
+    }
+    
+    .actions-intro p {
+        font-size: 1rem;
     }
     
     .action-header h3 {
@@ -1431,13 +1526,14 @@ a.btn {
         overflow-y: auto;
     }
 
-    .don-options {
+    .don-options-row {
         grid-template-columns: 1fr;
         gap: 0.8rem;
     }
     
     .don-option {
         padding: 1.2rem;
+        min-height: 160px;
     }
     
     .footer-logo .logo-img {
@@ -1523,11 +1619,28 @@ a.btn {
     .action-principale {
         padding: 1.5rem;
     }
+    
+    .actions-intro {
+        margin: 1.5rem auto 2rem;
+        padding: 0 1rem;
+    }
+    
+    .actions-intro p {
+        font-size: 0.95rem;
+    }
 
     .contact-form {
         padding: 1.5rem;
     }
 
+    .equipe-intro {
+        margin: 1.5rem auto 2rem;
+        padding: 0 1rem;
+    }
+    
+    .equipe-intro p {
+        font-size: 0.95rem;
+    }
 
     .equipe-grid {
         grid-template-columns: 1fr;

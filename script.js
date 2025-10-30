@@ -111,6 +111,20 @@ function closeVolunteerModal() {
     document.body.style.overflow = 'auto';
 }
 
+// Fonction pour scroller vers la section contact
+function scrollToContact() {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+        setTimeout(() => {
+            const offsetTop = contactSection.offsetTop - 70; // Ajustement pour la navbar fixe
+            window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth'
+            });
+        }, 300); // Petit délai pour permettre la fermeture de la modal
+    }
+}
+
 // Fonction pour ouvrir le modal d'image
 function openImageModal() {
     const modal = document.getElementById('imageModal');
@@ -412,7 +426,8 @@ document.querySelectorAll('.don-option .btn').forEach(btn => {
     btn.addEventListener('click', function(e) {
         const option = this.closest('.don-option').querySelector('h4').textContent;
         
-        if (option !== 'Ulule') {
+        // Ne pas afficher de notification pour "Don en nature" et "Ulule"
+        if (option !== 'Ulule' && option !== 'Don en nature') {
             showNotification(`Redirection vers ${option}...`, 'info');
             // Simulation pour les autres options
             setTimeout(() => {
@@ -728,5 +743,6 @@ window.openDonModal = openDonModal;
 window.closeDonModal = closeDonModal;
 window.openImageModal = openImageModal;
 window.closeImageModal = closeImageModal;
+window.scrollToContact = scrollToContact;
 
 console.log('Site Rayon de Vie chargé avec succès !');

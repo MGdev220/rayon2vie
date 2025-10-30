@@ -67,8 +67,8 @@
     <section id="accueil" class="hero">
         <div class="hero-content">
             <h1 class="hero-title">Rayon de Vie</h1>
-            <p class="hero-subtitle">Une étincelle d'espoir portée par la jeunesse</p>
-            <p class="hero-description">Association de solidarité pour un avenir plus digne au cœur du Cameroun</p>
+             <p class="hero-subtitle">Une étincelle d'espoir portée par la jeunesse</p>
+            <p class="hero-description">Rayon de Vie est une association camerounaise portée par des jeunes bénévoles engagés pour le changement social, l'éducation et la dignité humaine.</p>
             <div class="hero-buttons">
                 <a href="#actions" class="btn btn-primary">Découvrir nos actions</a>
                 <a href="#" class="btn btn-secondary" onclick="event.preventDefault(); openDonModal(); return false;">Faire un don</a>
@@ -110,7 +110,7 @@
                     </div>
                     <div class="stat">
                         <div class="stat-number">Cameroun</div>
-                        <div class="stat-label">Porté Nationale</div>
+                        <div class="stat-label">Portée Nationale</div>
                     </div>
                     <div class="stat">
                         <div class="stat-number">100%</div>
@@ -128,7 +128,11 @@
             <div class="vision-content">
                 <div class="vision-text">
                     <h3>Vision</h3>
-                    <p>Apporter une lueur d'espoir et des solutions concrètes aux populations rurales, en particulier les enfants et les femmes, pour construire un avenir digne et durable.</p>
+                    <p>Apporter une lueur d'espoir aux populations rurales du Cameroun en offrant aux enfants et aux femmes les moyens de construire un avenir digne, durable et autonome.</p>
+                </div>
+                
+                <div class="objectifs-intro">
+                    <p>Nos objectifs traduisent cette vision à travers des programmes concrets dans les domaines de l'éducation, l'eau potable, la nutrition et l'autonomisation.</p>
                 </div>
                 
                 <div class="objectifs-grid">
@@ -181,6 +185,9 @@
     <section id="equipe" class="section">
         <div class="container">
             <h2 class="section-title">Notre Équipe</h2>
+            <div class="equipe-intro">
+                <p>Derrière Rayon de Vie se trouve une équipe jeune, passionnée, dévouée et animée par un même idéal : celui de servir et d'inspirer.</p>
+            </div>
             <div class="equipe-grid">
                 <div class="membre-card">
                     <div class="membre-avatar">
@@ -205,8 +212,8 @@
                         <img src="images/olive.jpg" alt="Olive Ngum" class="membre-photo">
                     </div>
                     <h3>Olive Ngum</h3>
-                    <p class="membre-role">Responsable Relations Partenariat</p>
-                    <p class="membre-description">Passionnée par la solidarité et le développement de partenariats pour l'aide humanitaire</p>
+                    <p class="membre-role">Responsable Partenariat</p>
+                    <p class="membre-description">Passionnée par la solidarité et le développement de projets humanitaires au service des communautés</p>
                 </div>
                 
                 <div class="membre-card">
@@ -226,6 +233,10 @@
         <div class="container">
             <h2 class="section-title">Nos Actions</h2>
             
+            <div class="actions-intro">
+                <p>Nos actions s'articulent autour de programmes concrets qui répondent à des besoins réels sur le terrain. La première d'entre elles "Un cartable, une chance", le projet sera réalisé en collaboration avec les autorités locales et les enseignants de l'école ciblée.</p>
+            </div>
+            
             <div class="action-principale">
                 <div class="action-header">
                     <h3>🎒 Action : Un cartable, une chance</h3>
@@ -234,7 +245,12 @@
                 <div class="action-content">
                     <div class="action-description">
                         <h4>Objectif</h4>
-                        <p>Distribuer des kits scolaires complets à des enfants d'une école primair à Kaélé</p>
+                        <p>Distribuer des kits scolaires complets à des enfants d'une école primaire à l'Extrême-Nord du Cameroun   </p>
+                        
+                        <h4>Contexte</h4>
+                        <p>Dans plusieurs localités rurales du Cameroun, de nombreux enfants ne peuvent pas aller à l'école ou abandonnent faute de fournitures scolaires de base.</p>
+                        <p>À l'Extrême-Nord, les familles vivent majoritairement de l'agriculture de subsistance et peinent à couvrir les frais de scolarité et d'équipement. Cette situation entraîne une baisse du taux de scolarisation et un risque accru de décrochage scolaire.</p>
+                       
                         
                         <h4>Contenu du kit</h4>
                         <ul class="kit-list">
@@ -379,25 +395,34 @@
         <div class="modal-content">
             <span class="close" onclick="closeDonModal()">&times;</span>
             <h3>Faire un don</h3>
-            <p>Votre générosité nous permet de continuer nos actions sur le terrain.</p>
+            <p>Chaque don, aussi modeste soit-il, est une étincelle qui rallume un sourire. Votre soutien nous aide à offrir des cartables, des livres et surtout de l'espoir.</p>
             <div class="don-options">
-                <div class="don-option">
-                    <h4>Ulule</h4>
-                    <p>Plateforme de crowdfunding</p>
-                    <a href="https://www.ulule.com/un-cartable-une-chance-kaele-cameroun/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Donner via Ulule</a>
-                </div>
-                <div class="don-option">
-                    <h4>Orange Money</h4>
-                    <p>Service de paiement mobile Orange</p>
-                    <div class="mobile-money-info">
-                        <p><strong>Numéro :</strong> +237 658 474 231</p>
+                <div class="don-options-row">
+                    <div class="don-option">
+                        <h4>Ulule</h4>
+                        <p>Plateforme de crowdfunding</p>
+                        <a href="https://www.ulule.com/un-cartable-une-chance-kaele-cameroun/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Donner via Ulule</a>
+                    </div>
+                    <div class="don-option">
+                        <h4>Don en nature</h4>
+                        <p>Fournitures scolaires, livres, matériel éducatif</p>
+                        <button class="btn btn-primary" onclick="closeDonModal(); scrollToContact();">Nous contacter</button>
                     </div>
                 </div>
-                <div class="don-option">
-                    <h4>Mobile Money</h4>
-                    <p>Service de paiement mobile MTN</p>
-                    <div class="mobile-money-info">
-                        <p><strong>Numéro :</strong> indisponible</p>
+                <div class="don-options-row">
+                    <div class="don-option">
+                        <h4>Orange Money</h4>
+                        <p>Service de paiement mobile Orange</p>
+                        <div class="mobile-money-info">
+                            <p><strong>Numéro :</strong> +237 658 474 231</p>
+                        </div>
+                    </div>
+                    <div class="don-option">
+                        <h4>Mobile Money</h4>
+                        <p>Service de paiement mobile MTN</p>
+                        <div class="mobile-money-info">
+                            <p><strong>Numéro :</strong> indisponible</p>
+                        </div>
                     </div>
                 </div>
             </div>
